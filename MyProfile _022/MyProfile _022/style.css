@@ -121,7 +121,8 @@ a {
 }
 
 .nav-links a:hover,
-.nav-links a:focus-visible {
+.nav-links a:focus-visible,
+.nav-links a.active {
     color: var(--accent);
 }
 
@@ -216,8 +217,11 @@ h1 span {
     padding: 0 22px;
     border: 1px solid var(--accent);
     border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.96rem;
     font-weight: 700;
-    transition: background 160ms ease, transform 160ms ease;
+    transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
 .button:hover {
@@ -236,6 +240,18 @@ h1 span {
 .button-primary:hover,
 .button-primary:focus-visible {
     background: var(--accent-dark);
+}
+
+.button-secondary {
+    border-color: var(--line);
+    background: var(--paper);
+    color: var(--muted);
+}
+
+.button-secondary:hover,
+.button-secondary:focus-visible {
+    border-color: var(--accent);
+    color: var(--ink);
 }
 
 .hero-image-wrap {
@@ -304,7 +320,7 @@ h1 span {
     transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-.estimator-card > p:first-child {
+.estimator-card>p:first-child {
     margin-bottom: 18px;
 }
 
@@ -523,6 +539,204 @@ h1 span {
     border-radius: 12px;
 }
 
+/* Registration Page & Form */
+.register-section {
+    min-height: calc(100vh - 156px);
+}
+
+.register-header {
+    max-width: 780px;
+    margin: 0 auto 32px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 160ms ease;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+    color: var(--accent);
+}
+
+.page-title {
+    margin-bottom: 12px;
+    font-size: clamp(2.1rem, 4.5vw, 3rem);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+}
+
+.register-intro {
+    max-width: 600px;
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 1.02rem;
+}
+
+.register-card {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 36px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label,
+.fieldset-label {
+    color: var(--ink);
+    font-size: 0.94rem;
+    font-weight: 600;
+}
+
+.required-mark {
+    color: #dc2626;
+}
+
+[data-theme="dark"] .required-mark {
+    color: #f87171;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+}
+
+.form-group input::placeholder {
+    color: var(--muted);
+    opacity: 0.78;
+}
+
+.form-group input:hover,
+.form-group select:hover {
+    border-color: var(--accent);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(20, 125, 112, 0.16);
+}
+
+[data-theme="dark"] .form-group input:focus,
+[data-theme="dark"] .form-group select:focus {
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2);
+}
+
+.form-fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.fieldset-label {
+    margin-bottom: 10px;
+    padding: 0;
+}
+
+.choice-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.choice-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.choice-pill:hover {
+    border-color: var(--accent);
+}
+
+.choice-pill input {
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.choice-pill:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--soft);
+    color: var(--accent-dark);
+    font-weight: 600;
+}
+
+[data-theme="dark"] .choice-pill:has(input:checked) {
+    color: var(--accent);
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 8px;
+}
+
+.form-feedback {
+    padding: 14px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    background: var(--soft);
+    color: var(--accent-dark);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+[data-theme="dark"] .form-feedback {
+    color: var(--accent);
+}
+
+.form-feedback:empty {
+    display: none;
+}
+
 .site-footer {
     padding: 26px 0;
     background: var(--footer-bg);
@@ -645,6 +859,18 @@ h1 span {
         padding: 22px;
     }
 
+    .register-card {
+        padding: 22px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions .button {
+        width: 100%;
+    }
+
     .skills-list {
         grid-template-columns: 1fr;
     }
@@ -666,6 +892,7 @@ h1 span {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {

@@ -99,10 +99,12 @@ if (greetingButton) {
     });
 }
 
-const visitorName = prompt('กรุณากรอกชื่อของคุณ');
+if (visitorWelcome) {
+    const visitorName = prompt('กรุณากรอกชื่อของคุณ');
 
-if (visitorName && visitorName.trim() && visitorWelcome) {
-    visitorWelcome.textContent = `ยินดีต้อนรับคุณ ${visitorName.trim()} เข้าสู่เว็บไซต์ Portfolio ของฉัน`;
+    if (visitorName && visitorName.trim()) {
+        visitorWelcome.textContent = `ยินดีต้อนรับคุณ ${visitorName.trim()} เข้าสู่เว็บไซต์ Portfolio ของฉัน`;
+    }
 }
 
 if (estimateButton) {
@@ -122,5 +124,34 @@ if (estimateButton) {
 
         const totalCost = pageCount * pagePrice;
         estimatorResult.textContent = `จำนวนหน้าที่ต้องการ: ${pageCount} หน้า | ค่าบริการรวม: ${totalCost.toLocaleString('th-TH')} บาท`;
+    });
+}
+
+// ==========================================
+// 5. ระบบแบบฟอร์มสมัครสมาชิก (Register Form)
+// ==========================================
+const registerForm = document.getElementById('registerForm');
+const formFeedback = document.getElementById('formFeedback');
+
+if (registerForm && formFeedback) {
+    registerForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const fullName = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const educationSelect = document.getElementById('education');
+        const educationText = educationSelect.options[educationSelect.selectedIndex]?.text || '';
+        const checkedHobbies = Array.from(registerForm.querySelectorAll('input[name="hobbies"]:checked'))
+            .map(checkbox => checkbox.value);
+
+        const hobbySummary = checkedHobbies.length > 0
+            ? ` | งานอดิเรก: ${checkedHobbies.join(', ')}`
+            : '';
+
+        formFeedback.textContent = `สมัครสมาชิกสำเร็จ! ยินดีต้อนรับคุณ ${fullName} (${email}) — ระดับการศึกษา: ${educationText}${hobbySummary}`;
+    });
+
+    registerForm.addEventListener('reset', function () {
+        formFeedback.textContent = '';
     });
 }
